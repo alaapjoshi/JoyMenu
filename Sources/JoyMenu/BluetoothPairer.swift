@@ -28,8 +28,8 @@ final class BluetoothPairer: NSObject, ObservableObject {
         isScanning = true
         if pairing == nil {
             status = "Scanning… hold the sync button on your controller"
+            startInquiry()
         }
-        startInquiry()
     }
 
     func stopScan() {
@@ -71,6 +71,7 @@ final class BluetoothPairer: NSObject, ObservableObject {
             request.delegate = nil
             pairing = nil
             status = String(format: "Pairing failed (error 0x%08X)", error)
+            if isScanning { startInquiry() }
         }
     }
 
@@ -166,11 +167,9 @@ extension BluetoothPairer: IOBluetoothDevicePairDelegate {
             self.pairing = nil
             if error == kIOReturnSuccess, let device = pairing.device(), let address = device.addressString {
                 let name = device.name ?? address
-                let connectionError = device.openConnection()
+                // No openConnection(): it blocks the main thread, and HID controllers connect to the Mac themselves.
                 updateDevice(FoundDevice(id: address, name: name, isPaired: true))
-                status = connectionError == kIOReturnSuccess || device.isConnected()
-                    ? "Paired \(name)"
-                    : String(format: "Paired %@ (connection error 0x%08X)", name, connectionError)
+                status = "Paired \(name)"
             } else {
                 status = String(format: "Pairing failed (error 0x%08X)", error)
             }

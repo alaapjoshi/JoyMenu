@@ -67,17 +67,18 @@ struct Tile: Identifiable {
     static let defaultApps = ["/Applications/Steam.app", "/System/Applications/Games.app", "/Applications/Safari.app",
                               "/System/Applications/App Store.app", "/System/Applications/System Settings.app"]
 
+    /// Writes the default favorites so the file exists to be edited.
+    static func seedConfigIfMissing() {
+        guard !FileManager.default.fileExists(atPath: configURL.path) else { return }
+        try? FileManager.default.createDirectory(at: configURL.deletingLastPathComponent(),
+                                                 withIntermediateDirectories: true)
+        try? JSONEncoder().encode(defaultApps).write(to: configURL)
+    }
+
     private func loadTiles() -> [Tile] {
-        let paths: [String]
-        if let data = try? Data(contentsOf: Self.configURL),
-           let saved = try? JSONDecoder().decode([String].self, from: data) {
-            paths = saved
-        } else {
-            paths = Self.defaultApps
-            try? FileManager.default.createDirectory(at: Self.configURL.deletingLastPathComponent(),
-                                                     withIntermediateDirectories: true)
-            try? JSONEncoder().encode(paths).write(to: Self.configURL)  // seed it so it's easy to edit
-        }
+        Self.seedConfigIfMissing()
+        let paths = (try? JSONDecoder().decode([String].self, from: Data(contentsOf: Self.configURL)))
+            ?? Self.defaultApps  // unreadable/invalid JSON: fall back rather than show an empty menu
         let apps = paths.filter { FileManager.default.fileExists(atPath: $0) }.map { path in
             let url = URL(fileURLWithPath: path)
             return Tile(id: path, name: url.deletingPathExtension().lastPathComponent,

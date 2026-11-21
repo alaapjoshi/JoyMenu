@@ -40,7 +40,7 @@ final class MenuWindow: NSWindow {
     }
 
     @objc func openMenu() { model.show() }
-    @objc func editApps() { NSWorkspace.shared.open(AppModel.configURL) }
+    @objc func editApps() { AppModel.seedConfigIfMissing(); NSWorkspace.shared.open(AppModel.configURL) }
 }
 
 MainActor.assumeIsolated {  // top-level code runs on the main thread
