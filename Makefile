@@ -1,4 +1,4 @@
-APP = build/JoyMenu.app
+APP = JoyMenu.app
 
 .PHONY: install run test lint app clean
 
@@ -22,4 +22,4 @@ lint:
 	swift build -Xswiftc -warnings-as-errors
 
 clean:
-	rm -rf .build build
+	rm -rf .build JoyMenu.app
