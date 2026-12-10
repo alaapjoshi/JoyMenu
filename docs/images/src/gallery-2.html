@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="glass.css"><style>body{width:1600px;height:1000px;}</style></head><body><div class="page"><div class="hd"><h1>How controller pairing works</h1><p class="muted">The Controllers tile starts a Bluetooth scan when you open it.</p></div><div class="stage"><div class="flow">
+<div class="col"><div class="glass box a"><h3>Discover devices</h3><p>IOBluetooth scans while your controller is in pairing mode.</p></div></div>
+<div class="arrow" aria-hidden="true">&#8594;</div>
+<div class="col"><div class="glass box"><h3>Filter for gamepads</h3><p>JoyMenuCore checks Bluetooth class of device or known controller names.</p></div></div>
+<div class="arrow" aria-hidden="true">&#8594;</div>
+<div class="col"><div class="glass box a"><h3>Queue pairing</h3><p>BluetoothPairer queues unpaired controllers and pairs one at a time.</p></div></div>
+<div class="arrow" aria-hidden="true">&#8594;</div>
+<div class="col"><div class="glass box"><h3>Resume scanning</h3><p>The inquiry pauses during pairing and resumes when the queue clears if scanning is still enabled.</p></div></div>
+</div></div></div></body></html>

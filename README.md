@@ -4,10 +4,14 @@
 
 ![Swift](https://img.shields.io/badge/Swift-5.10-F05138?style=flat&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-macOS%2014%2B-0071E3?style=flat&logo=apple&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
 
+![Project cover](docs/images/cover.png)
+
 ## About
+
 Using a Mac from across the room with a game controller is awkward: you still need a mouse or keyboard to launch apps and to pair new controllers. JoyMenu listens to every connected controller in the background and, on a Home button press, shows a full-screen row of app tiles you can navigate with the D-pad and launch with A. A built-in Controllers screen scans for nearby Bluetooth gamepads and pairs them for you. It is built only on Apple frameworks (GameController, IOBluetooth, SwiftUI, AppKit), with no third-party dependencies.
 
 ## Features
+
 - Opens and closes a full-screen menu from a controller's Home button, even while another app is in front (Capture on a lone left Joy-Con also works).
 - Lets users move between app tiles with the D-pad or left stick, open an app with A, and close the menu with B or Esc.
 - Scans for nearby Bluetooth devices, filters for game controllers by Bluetooth class of device or name, and pairs them one at a time.
@@ -15,7 +19,17 @@ Using a Mac from across the room with a game controller is awkward: you still ne
 - Loads the app tiles from an editable JSON list of app paths, opened from the menu-bar "Edit Apps…" item.
 - Runs as a menu-bar-only agent with no Dock icon.
 
+## Gallery
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Flow diagram showing controller input passing through ControllerHub and AppModel to launch an app" /><br /><sub>From pressing Home to launching an app tile with A</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Flow diagram showing Bluetooth discovery, gamepad filtering, queued pairing, and scan resumption" /><br /><sub>How JoyMenu scans for and pairs nearby controllers</sub></td>
+  </tr>
+</table>
+
 ## Tech Stack
+
 | Layer | Technology |
 |---|---|
 | Frontend | SwiftUI, AppKit (borderless full-screen window, menu-bar status item) |
@@ -25,11 +39,13 @@ Using a Mac from across the room with a game controller is awkward: you still ne
 ## Getting Started
 
 ### Prerequisites
+
 - macOS 14 (Sonoma) or later
 - Swift 5.10+ toolchain (Xcode or Xcode Command Line Tools)
 - A Bluetooth game controller (Joy-Con, Pro Controller, Xbox, PlayStation, or similar)
 
 ### Installation
+
 ~~~bash
 git clone https://github.com/alaapjoshi/JoyMenu.git
 cd JoyMenu
@@ -38,6 +54,7 @@ make install    # optional: copies JoyMenu.app into /Applications
 ~~~
 
 ### Usage
+
 ~~~bash
 make run        # builds and opens JoyMenu.app
 ~~~
@@ -68,6 +85,7 @@ Troubleshooting:
 - If a scan never finds a controller (for example some Xbox Series controllers), pair it in System Settings > Bluetooth; the menu still works afterwards.
 
 ## Project Structure
+
 ~~~text
 JoyMenu/
   Sources/
@@ -83,6 +101,7 @@ JoyMenu/
 ~~~
 
 ## How It Works
+
 - `main.swift` starts an accessory (menu-bar-only) app and creates a borderless window at screen-saver level so it shows above full-screen apps.
 - `ControllerHub` enables background controller events, attaches button handlers to every connected controller through the generic input profile (so single Joy-Cons and full gamepads both work), and turns presses into menu inputs.
 - `AppModel` holds the menu state: it loads tiles from `apps.json`, tracks the selected tile, and routes inputs to the home or Controllers screen.
@@ -102,15 +121,18 @@ flowchart LR
 ~~~
 
 ## Future Improvements
+
 - Add a launch-at-login option inside the app (planned in `PLAN.md`; today it is a manual Login Items step).
 - Let users add or reorder tiles from the controller instead of editing JSON by hand.
 - Add tests for the menu input routing in `AppModel`.
 
 ## Author
+
 **Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License
+
 MIT. See [LICENSE](LICENSE).
 
-TODO(Alaap): add a LICENSE file with the MIT license text (none exists in the repo yet).
+Completed: ~~TODO(Alaap): add a LICENSE file with the MIT license text (none exists in the repo yet).~~
